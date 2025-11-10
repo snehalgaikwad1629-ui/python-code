@@ -1,0 +1,50 @@
+# -----------------------------
+# Linear Search Implementation
+# -----------------------------
+def linear_search(customer_ids, target_id):
+    """
+    Search for target_id in the customer_ids list using linear search.
+    Returns True if found, otherwise False.
+    """
+    for cid in customer_ids:
+        if cid == target_id:
+            return True
+    return False
+
+
+# -----------------------------
+# Binary Search Implementation
+# -----------------------------
+def binary_search(customer_ids, target_id):
+    """
+    Search for target_id in the sorted customer_ids list using binary search.
+    Returns True if found, otherwise False.
+    """
+    low = 0
+    high = len(customer_ids) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if customer_ids[mid] == target_id:
+            return True
+        elif customer_ids[mid] < target_id:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+
+
+# -----------------------------
+# Example Usage
+# -----------------------------
+customer_ids = [105, 203, 150, 99, 305, 402, 250]
+target = 305
+
+# Linear search
+found_linear = linear_search(customer_ids, target)
+print(f"Linear Search: Customer ID {target} {'found' if found_linear else 'not found'}")
+
+# Binary search (requires sorted list)
+sorted_ids = sorted(customer_ids)
+found_binary = binary_search(sorted_ids, target)
+print(f"Binary Search: Customer ID {target} {'found' if found_binary else 'not found'}")

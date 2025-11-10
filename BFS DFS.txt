@@ -1,0 +1,63 @@
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        if node not in visited:
+            visited.add(node)
+            order.append(node)
+            # Add all unvisited neighbors to queue
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+    return order
+
+
+# Adjacency List representation
+graph_list = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A', 'D', 'E'],
+    'D': ['B', 'C'],
+    'E': ['C']
+}
+
+bfs_order = bfs(graph_list, 'A')
+print("BFS Traversal Order:", bfs_order)
+
+
+
+
+def dfs(matrix, start_index, labels):
+    visited = [False] * len(matrix)
+    order = []
+
+    def dfs_recursive(node):
+        visited[node] = True
+        order.append(labels[node])
+        for neighbor in range(len(matrix)):
+            if matrix[node][neighbor] == 1 and not visited[neighbor]:
+                dfs_recursive(neighbor)
+
+    dfs_recursive(start_index)
+    return order
+
+
+# Adjacency Matrix representation
+matrix = [
+    [0, 1, 1, 0, 0],  # A
+    [1, 0, 0, 1, 0],  # B
+    [1, 0, 0, 1, 1],  # C
+    [0, 1, 1, 0, 0],  # D
+    [0, 0, 1, 0, 0]   # E
+]
+
+labels = ['A', 'B', 'C', 'D', 'E']
+dfs_order = dfs(matrix, 0, labels)  # Start from 'A' (index 0)
+print("DFS Traversal Order:", dfs_order)
+
+
