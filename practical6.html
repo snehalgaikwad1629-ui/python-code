@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Task Progress</title>
+ 
+   <style>
+       body {
+           font-family: Arial, sans-serif;
+           background-color: #f5f5f5;
+       }
+ 
+       .container {
+           width: 60%;
+           margin: 50px auto;
+           text-align: center;
+           border: 2px solid #2e7d32;
+           border-radius: 5px;
+           overflow: hidden;
+       }
+ 
+       h2 {
+           background-color: #2e7d32;
+           color: white;
+           margin: 0;
+           padding: 15px;
+       }
+ 
+       table {
+           width: 100%;
+           border-collapse: collapse;
+       }
+ 
+       th {
+           background-color: #388e3c;
+           color: white;
+           padding: 12px;
+       }
+ 
+       td {
+           padding: 12px;
+           border: 1px solid #ccc;
+       }
+ 
+       tr:nth-child(even) {
+           background-color: #f2f2f2;
+       }
+ 
+       /* Status styles */
+       span {
+           padding: 6px 12px;
+           border-radius: 15px;
+           color: white;
+           font-size: 14px;
+       }
+ 
+       .completed {
+           background-color: #4caf50;
+       }
+ 
+       .progress {
+           background-color: #fbc02d;
+           color: black;
+       }
+ 
+       .pending {
+           background-color: #e53935;
+       }
+   </style>
+ 
+</head>
+<body>
+ 
+<div class="container">
+   <h2>Task Progress</h2>
+ 
+   <table>
+       <tr>
+           <th>Task</th>
+           <th>Status</th>
+           <th>Deadline</th>
+       </tr>
+ 
+       <tr>
+           <td>Design Mockup</td>
+           <td><span class="completed">Completed</span></td>
+           <td>August 15</td>
+       </tr>
+ 
+       <tr>
+           <td>Write Documentation</td>
+           <td><span class="progress">In Progress</span></td>
+           <td>August 20</td>
+       </tr>
+ 
+       <tr>
+           <td>Testing Phase</td>
+           <td><span class="pending">Pending</span></td>
+           <td>August 25</td>
+       </tr>
+   </table>
+</div>
+ 
+</body>
+</html>
